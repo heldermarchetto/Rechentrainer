@@ -2044,7 +2044,8 @@ function renderHist(){
    👀 Seite verlassen
    ===================================================================== */
 let AWAY_IGNORE=false,AWAY_T0=0,AWAY_HID=false,AWAY_RUN=false;
-function awayStart(hidden){if(camActive())return;if(AWAY_IGNORE)return;if(hidden)AWAY_HID=true;if(AWAY_T0)return;AWAY_T0=Date.now();AWAY_RUN=!!(state.cur&&(state.cur.phase==='run'||state.cur.phase==='corr'));focusStop();}
+function awayStart(hidden){return;   /* Rechentrainer = reines Training: Verlassen der Seite wird nicht gezählt */
+  if(camActive())return;if(AWAY_IGNORE)return;if(hidden)AWAY_HID=true;if(AWAY_T0)return;AWAY_T0=Date.now();AWAY_RUN=!!(state.cur&&(state.cur.phase==='run'||state.cur.phase==='corr'));focusStop();}
 function awayEnd(){
   if(!AWAY_T0)return;
   if(document.visibilityState==='hidden'||!document.hasFocus())return;
@@ -2087,7 +2088,7 @@ function cloudSummary(){
     labels:{sterne:'✅ richtig (1. Versuch)',max:'Aufgaben',fehler:'❌ falsch',erledigt:'Runden verbessert'},
     extra:{last:['Letzte Runde',last?`${AREA(last.area).name} N${last.lvl}${last.dim?'.'+last.dim:''} · ${last.score}/${last.n} · ⏱${mmss(last.sec)}/${mmss(last.target)}${last.away?' · 👀'+last.away:''}${last.gaveUp?' · 🏳️ aufgehört':last.done?' · verbessert':' · Verbesserung offen'}`:'–'],
       rounds:['Runden',`${R.length} · Σ ${mmss(tt)} min`],best:['🏆 Rekorde',best],
-      away:['🚪 Seite verlassen',state.away.n?state.away.n+'× · '+mmss(state.away.sec):'–'],
+      away:['🚪 Seite verlassen','–'],   // wird im Rechentrainer nicht gezählt
       gaveup:['🏳️ aufgehört',R.filter(r=>r.gaveUp).length+' von '+R.length+' Runden'],
       slow:['⏰ zu langsam',R.length?R.filter(r=>r.slow===2).length+' von '+R.length+' Runden':'–'],
       dfu:['DFU-Wörter',window.DFU?DFU.summary():'']}};
